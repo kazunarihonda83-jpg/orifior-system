@@ -1,22 +1,13 @@
 services:
   - type: web
-    name: menya-nishiki-backend
+    name: orifior-backend
     env: node
     region: singapore
-    plan: starter
-    branch: main
-    buildCommand: npm install
-    startCommand: node server/index.js
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: cd server && node index.js
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
-        value: 5003
-      - key: JWT_SECRET
-        generateValue: true
-      - key: SERVE_FRONTEND
-        value: false
-    disk:
-      name: sqlite-data
-      mountPath: /data
-      sizeGB: 1
+        value: 10000
